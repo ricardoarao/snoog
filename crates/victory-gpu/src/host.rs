@@ -4957,7 +4957,10 @@ impl Host {
             let mesh = ok
                 && options.MeshShaderTier != D3D12_MESH_SHADER_TIER_NOT_SUPPORTED
                 && model.HighestShaderModel.0 >= D3D_SHADER_MODEL_6_6.0;
-            tracing::info!(mesh, "host mesh shader support");
+            tracing::info!( mesh,
+    shader_model = ?model.HighestShaderModel,
+    mesh_shader_tier = ?options.MeshShaderTier,
+    "GPU capability check");
             mesh
         })
     }
